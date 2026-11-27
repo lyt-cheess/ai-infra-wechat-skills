@@ -9,7 +9,7 @@
 | [ai-infra-daily](skills/ai-infra-daily/SKILL.md) | 「Attention 硅基生命 · 每日新闻」 | 忠实保留原稿、新闻编号、图片位置、栏目视觉和互动模块 |
 | [ai-infra-events](skills/ai-infra-events/SKILL.md) | 「本周 AI 活动指南」 | 城市分区、AI Infra 独立板块、活动排序、时间地点和报名方式 |
 
-目录中各有一个简化的 HTML 样式示例，供理解结构；示例并非历史栏目原稿，也不是原本本机样片的完整副本。正式制作时以 `SKILL.md` 及用户提供的最新样片、内容为准，不要把占位文字当成真实内容。
+每个 Skill 都包含 `SKILL.md`（规则入口）、`assets`（样式示例）、`references`（交付核对清单）和 `scripts`（静态检查脚本）。目录中各有一个简化的 HTML 样式示例，供理解结构；示例并非历史栏目原稿，也不是原本本机样片的完整副本。正式制作时以 `SKILL.md` 及用户提供的最新样片、内容为准，不要把占位文字当成真实内容。
 
 ## 安装到 Codex
 
@@ -43,10 +43,25 @@
 skills/
 ├── ai-infra-daily/
 │   ├── SKILL.md
-│   └── assets/daily-example.html
+│   ├── assets/daily-example.html
+│   ├── references/publishing-checklist.md
+│   └── scripts/check_html.py
 └── ai-infra-events/
     ├── SKILL.md
-    └── assets/events-example.html
+    ├── assets/events-example.html
+    ├── references/publishing-checklist.md
+    └── scripts/check_html.py
 ```
 
 注意：两个 Skill 原先分别指向作者本机的历史样片，仓库版本已改为包内简化示例；如需复刻特定期数，请提供对应原稿和样片。
+
+## 静态检查脚本
+
+使用 Python 3 标准库，无需额外安装依赖。把路径替换为你生成的 HTML 文件：
+
+```bash
+python3 skills/ai-infra-daily/scripts/check_html.py 日报.html
+python3 skills/ai-infra-events/scripts/check_html.py 活动.html
+```
+
+脚本检查复制边界和图片地址；活动脚本另外检查固定说明。返回码 0 表示这些静态项通过，1 表示发现问题，2 表示文件无法读取。脚本不能判断内容真实性、完整性、图片是否可访问或公众号粘贴后的效果。`references/` 中有对应的人工核对清单。

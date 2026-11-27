@@ -235,3 +235,7 @@ weekly-events-0616-in-current-style.html
 - 按新闻/资讯/项目/观点等内容组织
 - 不使用城市活动卡片结构
 - 不套用本文件规范
+
+## 交付检查
+
+生成 HTML 后，按 [`references/publishing-checklist.md`](references/publishing-checklist.md) 核对，并可运行 `python3 scripts/check_html.py 输出文件.html` 做辅助静态检查；该工具不能替代原稿核对或公众号编辑器实际粘贴测试。

@@ -48,3 +48,7 @@ description: AI Infra Daily 日报排版 skill。用于制作或修改「Attenti
 - 保持信息密度高、口语不过度、判断明确的 AI Infra 日报风格。
 - 重点突出「开源 AI Infra / Agent / 推理 / 算力 / 开发者工具 / 社区热点」。
 - 可使用少量 emoji 点缀节日、引子和互动模块，但正文新闻标题和主体不要过度装饰。
+
+## 交付检查
+
+生成 HTML 后，按 [`references/publishing-checklist.md`](references/publishing-checklist.md) 核对，并可运行 `python3 scripts/check_html.py 输出文件.html` 做辅助静态检查；该工具不能替代原稿核对或公众号编辑器实际粘贴测试。
